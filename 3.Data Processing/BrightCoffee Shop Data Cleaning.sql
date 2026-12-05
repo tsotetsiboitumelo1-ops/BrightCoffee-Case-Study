@@ -125,7 +125,17 @@ SELECT
         WHEN HOUR(transaction_time) Between 18 AND 20
             THEN '18:00 - 20:59'
         ELSE 'Other'
-    END AS transaction_time_bucket
+    END AS transaction_time_bucket,
+
+ CASE
+        WHEN HOUR(transaction_time) BETWEEN 6 AND 8 THEN 6
+        WHEN HOUR(transaction_time) BETWEEN 9 AND 11 THEN 9
+        WHEN HOUR(transaction_time) BETWEEN 12 AND 14 THEN 12
+        WHEN HOUR(transaction_time) BETWEEN 15 AND 17 THEN 15
+        WHEN HOUR(transaction_time) BETWEEN 18 AND 20 THEN 18
+        ELSE 21
+    END AS time_bucket_sort
+
 FROM brightcoffee.default.shop_analysis;
 
 
@@ -212,6 +222,8 @@ FROM brightcoffee.default.shop_analysis
 )
 SELECT * 
 FROM cleaned_coffee_sales;
+----------------------------------------------
+
 
 
 
