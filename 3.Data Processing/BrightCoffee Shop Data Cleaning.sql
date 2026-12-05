@@ -138,6 +138,11 @@ SELECT
 
 FROM brightcoffee.default.shop_analysis;
 
+----Changing transaction hour into int--
+SELECT *,
+    TRY_CAST(HOUR(transaction_time) AS INT) AS transaction_hour_int
+
+FROM brightcoffee.default.shop_analysis;
 
 SELECT
     transaction_id,
@@ -223,7 +228,6 @@ FROM brightcoffee.default.shop_analysis
 SELECT * 
 FROM cleaned_coffee_sales;
 ----------------------------------------------
-
 
 
 
